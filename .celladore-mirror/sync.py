@@ -184,7 +184,7 @@ def prepare(repo, target=None, *, remote=CANONICAL, release_lookup=published_rel
         old_root = with_provenance(clone, base["tree"], git(repo, "show", f"HEAD:{PROVENANCE}"))
         new_root = with_provenance(clone, tree, encode_provenance(new))
         return git(clone, "-c", "diff.algorithm=myers", "diff", "--binary", "--full-index",
-                   "--no-renames", "--no-ext-diff", "--no-textconv",
+                   "--no-color", "--no-renames", "--no-ext-diff", "--no-textconv",
                    "--src-prefix=a/", "--dst-prefix=b/", old_root, new_root)
 
 

@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import sync
 
@@ -96,6 +97,21 @@ class MirrorTests(unittest.TestCase):
                          sync.entries(self.canonical, self.target[2], source=True))
         self.assertEqual(sync.load_provenance(self.derived)["tree"], self.target[2])
         self.assertIsNone(self.prepare())
+
+    def test_forced_git_color_does_not_break_review_patch(self):
+        clean = self.prepare(self.target)
+        settings = {
+            "GIT_CONFIG_COUNT": "2",
+            "GIT_CONFIG_KEY_0": "color.ui", "GIT_CONFIG_VALUE_0": "always",
+            "GIT_CONFIG_KEY_1": "color.diff", "GIT_CONFIG_VALUE_1": "always",
+        }
+        with patch.dict(os.environ, settings):
+            colored = self.prepare(self.target)
+        self.assertNotIn(b"\x1b[", colored)
+        self.assertEqual(clean, colored)
+        path = self.root / "forced-color.patch"
+        path.write_bytes(colored)
+        sync.git(self.derived, "apply", "--check", "--index", str(path))
 
     def test_wrong_commit_tree_and_version_fail(self):
         t, c, tree, v = self.target
