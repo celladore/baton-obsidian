@@ -1,0 +1,10 @@
+{
+  "canonical": "https://github.com/celladore/celladore-plugins.git",
+  "commit": "5d0e85c5140dc96361d13492f93703d7a4e1dc1f",
+  "host": "obsidian",
+  "license_blob": "e37944b9063077c41f358a87b37f04338c95c7d1",
+  "release_tag": "baton-v0.2.9-preview",
+  "subtree": "plugins/baton/providers/obsidian",
+  "tree": "e835002340f083e8ea08e487ade052c09b5b14db",
+  "version": "0.1.1"
+}
